@@ -1,5 +1,5 @@
 item,value
-status,complete
+status,15 failures in a row at 15/26
 filings parsed OK,4450
 filings failed,1347
 "  of which older XBRL format (Dec-2024, Mar-2025)",1341
