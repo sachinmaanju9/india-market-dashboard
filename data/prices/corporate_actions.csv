@@ -218,7 +218,6 @@ INE025B01025,GOLDIAM,2026-07-10,2026-07-09,420.5,321.5,378.0,1.3333333333333333,
 INE811A01038,KIRLPNU,2026-08-18,2026-08-17,1534.3,768.8,760.2,2.0,yfinance step,0.2,applied,split/bonus,,KIRLPNU,v3_H1-H4
 INE419M01035,TDPOWERSYS,2026-08-24,2026-08-21,1534.8,775.0,780.1,2.0,yfinance step,1.0,applied,split/bonus,,TDPOWERSYS,v3_H1-H4
 INE0LZF01039,CORDELIA,2026-08-25,2026-08-24,1043.6,102.0,104.45,10.0,yfinance step,-2.3,applied,split/bonus,,CORDELIA,v3_H1-H4
-INE903A01025,JAYKAY,2026-08-28,2026-08-27,169.62,151.22,154.11,1.0823,yfinance step,-3.5,applied,split/bonus,,JAYKAY,v3_H1-H4
 INE560A01023,INDIAGLYCO,2026-09-02,2026-09-01,1111.7,225.0,236.2,5.0,NSE open gap,6.2,applied,structural (demerger / split missing in yfinance),check: set manual_ignore if this was a genuine crash,INDIAGLYCO,v3_H1-H4
 INE545A01024,HEGAM,2026-09-07,2026-09-04,728.25,260.0,272.2,2.801,NSE open gap,4.7,applied,structural (demerger / split missing in yfinance),check: set manual_ignore if this was a genuine crash,HEGAM,v3_H1-H4
 INE940H01022,PGIL,2026-09-11,2026-09-10,2378.4,1200.8,1187.7,2.0,yfinance step,1.0,applied,split/bonus,,PGIL,v3_H1-H4

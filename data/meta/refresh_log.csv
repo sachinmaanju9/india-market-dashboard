@@ -26,3 +26,4 @@ run_at,mode,new_days,last_price_date,seconds,failed,warnings,steps
 2026-12-04T18:02:54,daily,0,2026-12-04,0,,,step4_backfill.py --start 2026-11-13 --max-minutes 60=0(0s)
 2026-12-05T07:49:06,daily,0,2026-12-04,139,,,step4_backfill.py --start 2026-11-14 --max-minutes 60=0(139s)
 2026-12-06T09:17:19,weekly,0,2026-12-04,3170,,,step3_universe.py=0(430s) | step8_fundamentals.py --skip-xbrl-sample=0(2680s) | step9_ownership.py=0(13s) | step4_backfill.py --start 2026-11-15 --max-minutes 60=0(3s) | step9_screens.py=0(44s)
+2026-12-07T15:08:39,daily,1,2026-12-07,133,,,step4_backfill.py --start 2026-11-16 --max-minutes 60=0(103s) | step9_screens.py=0(30s)
