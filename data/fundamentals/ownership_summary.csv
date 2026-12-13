@@ -1,14 +1,14 @@
 item,value
-status,15 failures in a row at 15/26
-filings parsed OK,4450
+status,complete
+filings parsed OK,4481
 filings failed,1347
 "  of which older XBRL format (Dec-2024, Mar-2025)",1341
 stocks with >= 5 quarters,705
 stocks with >= 6 quarters,680
 latest quarter,2026-09-30
 filings where promoter + public is not ~100%,104
-FII present,4450
-DII present,4444
-MF present,4410
-pledge known (incl. 'no pledge'),4450
+FII present,4481
+DII present,4475
+MF present,4440
+pledge known (incl. 'no pledge'),4481
 stocks with promoter pledge > 0 (latest),153
