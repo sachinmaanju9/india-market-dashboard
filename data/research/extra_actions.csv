@@ -1,0 +1,149 @@
+isin,symbol,ex_date,factor,source,status,yf_available
+INE007B01023,GEOJITFSL,2024-10-07,1.1111111111111112,yfinance step,applied,True
+INE00M901026,INTERARCH,2026-11-30,5.0,yfinance step,applied,True
+INE022I01019,ASIANTILES,2022-04-11,1.3333333333333333,yfinance step,applied,True
+INE02EZ01022,AXITA,2022-10-21,10.0,yfinance step,applied,True
+INE02EZ01022,AXITA,2023-12-22,1.3333333333333333,yfinance step,applied,True
+INE02EZ01022,AXITA,2026-02-13,1.1,yfinance step,applied,True
+INE02PY01013,BOROLTD,2023-12-05,1.2,yfinance step,applied,True
+INE035D01020,SOTL,2022-09-01,5.0,yfinance step,applied,True
+INE039O01029,JASH,2024-10-30,5.0,yfinance step,applied,True
+INE045J01034,FCL,2025-10-31,10.0,yfinance step,applied,True
+INE04AK01028,SBC,2022-02-22,20.0,yfinance step,applied,True
+INE04AK01028,SBC,2024-01-19,1.5,yfinance step,applied,True
+INE04AK01028,SBC,2025-03-10,1.5,yfinance step,applied,True
+INE050M01012,VSSL,2023-05-26,2.0,yfinance step,applied,True
+INE052T01021,BESTAGRO,2023-05-30,1.125,yfinance step,applied,True
+INE052T01021,BESTAGRO,2026-01-16,15.0,yfinance step,applied,True
+INE052T01021,BESTAGRO,2024-04-10,1.6919,NSE open gap,applied,True
+INE058A01010,SANOFI,2024-06-13,1.5988,NSE open gap,applied,True
+INE060901027,LIKHITHA,2022-12-02,2.0,yfinance step,applied,True
+INE063E01061,POCL,2024-10-16,2.0,yfinance step,applied,True
+INE063E01061,POCL,2026-07-21,2.5,yfinance step,applied,True
+INE06H201014,GENSOL,2023-10-17,3.0,yfinance step,applied,True
+INE070I01018,INSECTICID,2022-09-30,1.5,yfinance step,applied,True
+INE075D01018,GMBREW,2024-05-24,1.25,yfinance step,applied,True
+INE07O001026,EASEMYTRIP,2022-02-28,2.0,yfinance step,applied,True
+INE07O001026,EASEMYTRIP,2022-11-21,8.0,yfinance step,applied,True
+INE07O001026,EASEMYTRIP,2024-11-29,2.0,yfinance step,applied,True
+INE087A01019,KESORAMIND,2025-03-10,21.285714285714285,yfinance step,applied,True
+INE0ALR01029,ATALREAL,2023-11-16,5.0,yfinance step,applied,True
+INE0BTI01037,KAMOPAINTS,2023-08-01,2.0,yfinance step,applied,True
+INE0BTI01037,KAMOPAINTS,2024-06-14,5.0,yfinance step,applied,True
+INE0D0K01022,SIGACHI,2023-10-09,10.0,yfinance step,applied,True
+INE0FHS01024,DEEPINDS,2023-04-10,2.0,yfinance step,applied,True
+INE0FRK01020,MOTISONS,2024-11-08,10.0,yfinance step,applied,True
+INE0IQ001011,VERANDA,2026-10-06,7.5,NSE open gap,applied,True
+INE0LXT01019,REDTAPE,2025-02-04,4.0,yfinance step,applied,True
+INE0NLT01028,BLSE,2026-10-06,2.0,yfinance step,applied,True
+INE0RYC01010,STALLION,2026-02-11,1.1666666666666667,yfinance step,applied,True
+INE105A01035,TVSHLTD,2023-08-24,1.1666666666666667,yfinance step,applied,True
+INE106T01025,HITECH,2023-03-17,10.0,yfinance step,applied,True
+INE126J01016,APOLLOPIPE,2021-12-02,3.0,yfinance step,applied,True
+INE127I01024,GOODLUCK,2026-08-21,3.0,yfinance step,applied,True
+INE133A01029,JSWDULUX,2026-10-22,10.0,yfinance step,applied,True
+INE140A01024,PEL,2022-08-30,1.826,NSE open gap,applied,False
+INE155G01029,NDTV,2025-09-12,1.25,yfinance step,applied,True
+INE161A01038,NIITLTD,2023-06-08,4.3993,NSE open gap,applied,True
+INE164B01030,KELLTONTEC,2025-07-25,5.0,yfinance step,applied,True
+INE170I01016,HGS,2022-02-22,2.0,yfinance step,applied,True
+INE170V01027,SALASAR,2022-06-27,10.0,yfinance step,applied,True
+INE170V01027,SALASAR,2024-02-01,5.0,yfinance step,applied,True
+INE187D01029,TALBROAUTO,2023-10-27,5.0,yfinance step,applied,True
+INE188Y01023,VERTOZ,2024-07-05,20.0,yfinance step,applied,True
+INE190H01024,SAKUMA,2024-08-09,5.0,yfinance step,applied,True
+INE192H01020,GRMOVER,2025-12-24,3.0,yfinance step,applied,True
+INE197A01024,JYOTISTRUC,2025-02-10,1.1111111111111112,yfinance step,applied,True
+INE227C01017,MMFL,2024-07-16,2.0,yfinance step,applied,True
+INE230R01035,RAMASTEEL,2022-08-25,5.0,yfinance step,applied,True
+INE230R01035,RAMASTEEL,2023-01-06,5.0,yfinance step,applied,True
+INE230R01035,RAMASTEEL,2024-03-19,3.0,yfinance step,applied,True
+INE244B01030,PATELENG,2023-02-06,1.1,yfinance step,applied,True
+INE247D01039,JINDWORLD,2025-02-28,5.0,yfinance step,applied,True
+INE256C01024,TRIVENI,2026-07-22,1.6261,NSE open gap,applied,True
+INE266F01018,APTECHT,2023-07-14,1.4,yfinance step,applied,True
+INE270I01022,VISHNU,2023-01-13,5.0,yfinance step,applied,True
+INE271B01025,MAHSEAMLES,2022-11-25,2.0,yfinance step,applied,True
+INE274V01019,SHANKARA,2025-09-24,3.8843,NSE open gap,applied,True
+INE276A01018,GARFIBRES,2025-01-03,5.0,yfinance step,applied,True
+INE294Z01018,ANUP,2024-04-23,2.0,yfinance step,applied,True
+INE298G01035,AJMERA,2026-01-14,5.0,yfinance step,applied,True
+INE301A01014,RAYMOND,2024-07-11,1.6559,NSE open gap,applied,True
+INE301A01014,RAYMOND,2025-05-14,3.0,NSE open gap,applied,True
+INE305A01023,TFCILTD,2025-09-19,5.0,yfinance step,applied,True
+INE337M01021,INDOTHAI,2025-07-18,10.0,yfinance step,applied,True
+INE344S01016,INFOBEAN,2026-02-27,4.0,yfinance step,applied,True
+INE359U01028,LANCER,2022-12-16,2.0,NSE open gap,applied,True
+INE359U01028,LANCER,2026-08-17,13.5,NSE open gap,applied,True
+INE366I01010,VRLLOG,2025-08-14,2.0,yfinance step,applied,True
+INE386D01027,SBCL,2022-10-12,1.5,yfinance step,applied,True
+INE390H01020,KAMDHENU,2022-09-06,1.875,yfinance step,applied,True
+INE390H01020,KAMDHENU,2025-01-08,10.0,yfinance step,applied,True
+INE391J01032,JTLIND,2023-09-07,2.0,yfinance step,applied,True
+INE391J01032,JTLIND,2024-11-14,2.0,yfinance step,applied,True
+INE401H01017,KKCL,2021-12-16,5.0,yfinance step,applied,True
+INE411D01023,SKMEGGPROD,2026-01-12,2.0,yfinance step,applied,True
+INE412G01024,BCLIND,2023-10-27,10.0,yfinance step,applied,True
+INE418H01029,ALLCARGO,2024-01-02,4.0,yfinance step,applied,True
+INE418H01029,ALLCARGO,2025-11-12,3.1953,NSE open gap,applied,True
+INE425B01027,BCG,2022-03-15,1.6666666666666667,yfinance step,applied,True
+INE435A01051,ANDHRAPAP,2024-09-11,5.0,yfinance step,applied,True
+INE451D01029,RAJRATAN,2022-03-15,5.0,yfinance step,applied,True
+INE461D01028,HLEGLAS,2022-10-18,5.0,yfinance step,applied,True
+INE464A01036,BBL,2024-04-24,2.0,yfinance step,applied,True
+INE480C01038,SDBL,2024-05-24,2.5,yfinance step,applied,True
+INE483S01038,CCAVENUE,2022-03-14,2.0,yfinance step,applied,True
+INE483S01038,CCAVENUE,2025-06-26,1.125,yfinance step,applied,True
+INE483S01038,CCAVENUE,2026-10-19,0.1,yfinance step,applied,True
+INE485C01029,IOLCP,2025-03-11,5.0,yfinance step,applied,True
+INE503B01021,STEELXIND,2022-07-12,10.0,yfinance step,applied,True
+INE506W01020,KRISHANA,2023-10-25,2.0,yfinance step,applied,True
+INE506W01020,KRISHANA,2026-07-03,5.0,yfinance step,applied,True
+INE541A01023,GMMPFAUDLR,2022-07-11,3.0,yfinance step,applied,True
+INE572A01036,JBCHEPHARM,2023-09-18,2.0,NSE open gap,applied,False
+INE573K01025,RUSHIL,2023-04-13,1.125,yfinance step,applied,True
+INE573K01025,RUSHIL,2024-08-09,10.0,yfinance step,applied,True
+INE579C01029,VIMTALABS,2025-06-13,2.0,yfinance step,applied,True
+INE597I01028,SHARDAMOTR,2025-07-04,2.0,yfinance step,applied,True
+INE600Y01019,DYCL,2025-07-11,2.0,yfinance step,applied,True
+INE611A01016,RSWM,2022-12-16,1.5555555555555556,yfinance step,applied,True
+INE624Z01016,SOLARA,2024-05-15,1.0852,yfinance step,applied,True
+INE640A01023,SKFINDIA,2025-10-15,2.1776,NSE open gap,applied,True
+INE645S01024,ROLEXRINGS,2025-10-17,10.0,yfinance step,applied,True
+INE667G01023,SAKSOFT,2022-09-23,10.0,yfinance step,applied,True
+INE680A01011,DHANBANK,2024-12-27,1.2222222222222223,yfinance step,applied,True
+INE710A01016,VSTIND,2024-09-06,11.0,yfinance step,applied,True
+INE722H01024,RGL,2022-07-19,5.0,yfinance step,applied,True
+INE727B01026,GENESYS,2026-08-06,1.4662,yfinance step,applied,True
+INE735W01017,UTKARSHBNK,2025-10-14,1.1666666666666667,yfinance step,applied,True
+INE757A01017,COSMOFIRST,2022-06-16,1.5,yfinance step,applied,True
+INE766P01016,MAHLOG,2025-07-23,1.1,yfinance step,applied,True
+INE771A01026,MIRZAINT,2023-03-29,7.6621,NSE open gap,applied,True
+INE782X01033,SERVOTECH,2023-02-03,5.0,yfinance step,applied,True
+INE782X01033,SERVOTECH,2023-07-28,2.0,yfinance step,applied,True
+INE792Z01011,SIRCA,2023-05-11,2.0,yfinance step,applied,True
+INE802C01033,SSWL,2021-11-18,2.0,yfinance step,applied,True
+INE802C01033,SSWL,2022-11-10,5.0,yfinance step,applied,True
+INE813A01018,MAHLIFE,2025-05-23,1.0884,yfinance step,applied,True
+INE816B01035,FILATEX,2022-12-27,2.0,yfinance step,applied,True
+INE835B01035,MOLDTECH,2026-10-09,2.0,yfinance step,applied,True
+INE863B01029,PREMEXPLN,2024-06-21,5.0,yfinance step,applied,True
+INE893J01029,MOLDTKPAC,2026-10-09,2.0,yfinance step,applied,True
+INE903D01011,MONARCH,2024-09-13,2.0,yfinance step,applied,True
+INE912T01018,RPEL,2024-11-29,2.0,yfinance step,applied,True
+INE922A01025,BEPL,2023-07-05,1.5,yfinance step,applied,True
+INE934S01014,GNA,2023-09-01,2.0,yfinance step,applied,True
+INE949H01023,MANINFRA,2021-11-17,1.5,yfinance step,applied,True
+INE964W01021,MKPL,2023-11-10,10.0,yfinance step,applied,True
+INE964W01021,MKPL,2024-03-15,3.0,yfinance step,applied,True
+INE976R01033,AGIIL,2025-02-07,2.0,yfinance step,applied,True
+INE976R01033,AGIIL,2025-10-10,5.0,yfinance step,applied,True
+INE989A01032,SANGHVIMOV,2024-09-27,2.0,yfinance step,applied,True
+INE999K01014,GREENPOWER,2023-08-18,1.086,yfinance step,applied,True
+INE999K01014,GREENPOWER,2024-08-13,1.0805,yfinance step,applied,True
+INF174KA1ZB7,BANKNIFTY1,2026-02-27,10.0,NSE open gap,applied,True
+INF174KA1ZD3,SILVER1,2026-02-27,9.2804,NSE open gap,applied,True
+INF200KA16D8,SBIGOLD,2022-01-06,100.0,NSE open gap,applied,True
+INF209KB18D3,BSLGOLDETF,2021-11-25,100.5,NSE open gap,applied,True
+INF666M01OF4,GROWWSLVR,2026-02-06,10.0,yfinance step,applied,True
+INF740KA1ZQ0,SILVERADD,2026-08-28,10.0,yfinance step,applied,True
