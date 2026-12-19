@@ -416,18 +416,35 @@ with tabs[6]:
     if o.empty:
         st.info("No shareholding data for this stock.")
     else:
+        # Non-overlapping groups that add up to 100% (NSE's "public" includes FIIs and DIIs; DII includes MFs
+        # and insurers; employee trusts sit outside both promoter and public).
+        z = o.copy()
+        for c in ["fii", "dii", "mf", "insurance"]:
+            z[c] = z[c].fillna(0)
+        g = pd.DataFrame({"Quarter": pd.to_datetime(z["quarter_end"]), "Promoter": z["promoter"], "FII": z["fii"],
+                          "Mutual funds": z["mf"], "Insurance": z["insurance"],
+                          "Other DII": (z["dii"] - z["mf"] - z["insurance"]).clip(lower=0),
+                          "Retail, corporates & others": (z["public"] - z["fii"] - z["dii"]).clip(lower=0),
+                          "Employee trusts": (100 - z["promoter"] - z["public"]).clip(lower=0).round(2)})
+        groups = list(g.columns[1:])
+        if not (g["Employee trusts"] > 0.005).any():
+            groups.remove("Employee trusts")
+        colors = SERIES + [MUTED]
         fig = go.Figure()
-        for i, (k, lab) in enumerate([("promoter", "Promoter"), ("fii", "FII"), ("dii", "DII"), ("mf", "Mutual funds")]):
-            if o[k].notna().any():
-                fig.add_scatter(x=o["quarter_end"], y=o[k], name=lab, mode="lines+markers",
-                                line=dict(color=SERIES[i], width=2), marker=dict(size=8))
-        st.plotly_chart(layout(fig, height=320, y_title="% of shares"), width="stretch")
-        tb = o[["quarter_end", "promoter", "fii", "dii", "mf", "public", "pledge_pct_of_promoter"]].copy()
-        tb.columns = ["Quarter", "Promoter %", "FII %", "DII %", "MF %", "Public %", "Promoter shares pledged %"]
-        tb["Quarter"] = pd.to_datetime(tb["Quarter"]).dt.strftime("%b %Y")
+        for i, k in enumerate(groups):
+            fig.add_scatter(x=g["Quarter"], y=g[k], name=k, mode="lines", stackgroup="own",
+                            line=dict(color=colors[i], width=1), hovertemplate="%{y:.2f}%")
+        fig.update_layout(hovermode="x unified")
+        st.plotly_chart(layout(fig, height=340, y_title="% of shares"), width="stretch")
+        tb = g[["Quarter"] + groups].copy()
+        tb["Total"] = tb[groups].sum(axis=1)
+        tb["Promoter shares pledged %"] = z["pledge_pct_of_promoter"].values
+        tb["Quarter"] = tb["Quarter"].dt.strftime("%b %Y")
         st.dataframe(tb.iloc[::-1], hide_index=True, width="stretch",
                      column_config={c: st.column_config.NumberColumn(format="%.2f") for c in tb.columns[1:]})
-        st.caption("DII includes mutual funds, insurers, banks and pension funds. Source: NSE shareholding filings.")
+        st.caption("Groups don't overlap and add up to 100%. Other DII = banks, pension/provident funds and other "
+                   "domestic institutions. FII = all foreign institutions (portfolio investors and others). "
+                   "Pledged % is of the promoter's own holding. Source: NSE shareholding filings.")
 
 # ------------------------------------------------------------------ 8 Peers (DD4)
 with tabs[7]:
