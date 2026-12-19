@@ -87,7 +87,8 @@ def breakout(m, p, bench3m=None):
     s["list"] = "Setting up"
     # score: half tightness of the squeeze, half size of the run into the base (bigger runs did better)
     run = s["prior_run_pct"] if "prior_run_pct" in s else pd.Series(np.nan, index=s.index)
-    s["score"] = (pct_rank(-s["bb_width_pctile_1y"].fillna(100)) + pct_rank(run.fillna(run.median()))) / 2
+    tight = pct_rank(-s["bb_width_pctile_1y"].fillna(100))
+    s["score"] = (tight + pct_rank(run.fillna(run.median()))) / 2 if run.notna().any() else tight
     broke = base & m["breakout_date"].notna() & (m["breakout_vol_x"] >= p["breakout_vol_x"])
     b = m[broke].copy()
     b["list"] = "Broke out"
