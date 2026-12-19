@@ -38,7 +38,10 @@ COLS = {
                  ("vol_ann", "Volatility %", PCT), ("pct_from_52w_high", "From 52W high %", PCT),
                  ("new_52w_high_5d", "New 52W high (5d)", None)],
     "Breakout – setting up": [("bb_width_pctile_1y", "Band width pctile (1y)", "%.0f"),
-                              ("pct_to_50d_high", "Below 50D high %", PCT), ("rsi14", "RSI", "%.0f")],
+                              ("pct_to_50d_high", "Below 50D high %", PCT),
+                              ("pct_from_52w_high", "From 52W high %", PCT),
+                              ("ret_3M", "3M %", PCT), ("prior_run_pct", "Run before base %", PCT),
+                              ("rsi14", "RSI", "%.0f")],
     "Breakout – broke out": [("breakout_date", "Breakout date", None), ("days_since_breakout", "Days since", "%.0f"),
                              ("breakout_status", "Status", None), ("breakout_vol_x", "Volume ×avg", "%.1f"),
                              ("breakout_level", "Breakout level", "%.1f")],
@@ -63,7 +66,8 @@ COLS = {
 }
 PARAMS = {
     "Momentum": [("mom_max_from_high", "Max % below 52-week high")],
-    "Breakout – setting up": [("bb_pctile_max", "Band width in lowest … % of year"), ("setup_within_pct", "Within … % of 50-day high")],
+    "Breakout – setting up": [("bb_pctile_max", "Band width in lowest … % of year"), ("setup_within_pct", "Within … % of 50-day high"),
+                              ("setup_max_from_52w", "Within … % of 52-week high")],
     "Breakout – broke out": [("breakout_vol_x", "Breakout volume ≥ … × 50-day avg")],
     "Quality mean-reversion": [("mr_dd_min", "Min % below 52W high"), ("mr_dd_max", "Max % below 52W high"),
                                ("mr_rsi_max", "RSI below"), ("mr_below_50dma", "or ≥ … % below 50 DMA"),
@@ -83,7 +87,9 @@ PARAMS = {
 HELP = {
     "Momentum": "Strong, steady uptrends: above 200 DMA, 50 DMA above 200 DMA, near the 52-week high, beating Nifty 50 "
                 "over 6M. Score = NSE-style momentum (6M & 12M returns divided by volatility).",
-    "Breakout – setting up": "Price swings at their tightest of the year, close to the 50-day high, above 200 DMA.",
+    "Breakout – setting up": ("Price swings at their tightest of the year, close to the 50-day high and within 15% of the "
+                              "52-week high, above 200 DMA, beating Nifty 50 over 3 months. Score = half squeeze "
+                              "tightness, half the size of the run into the base (3M return ending 25 sessions ago)."),
     "Breakout – broke out": "Closed above the prior 50-day high in the last 5 sessions on ≥1.5× volume with above-normal "
                             "delivery (judged on the breakout day). Failed = back below the breakout level.",
     "Quality mean-reversion": "Good businesses in a temporary dip: long-term trend intact, 15–35% off the high, oversold.",
@@ -137,7 +143,8 @@ x["opm_change_q"] = x["opm_q"] - x["opm_q_yago"]
 
 b = bench.set_index("benchmark")[f"ret_{period}"]
 bench6 = bench.set_index("benchmark").loc["Nifty 50", "ret_6M"]
-results = SC.all_screens(x, params, bench6m=bench6)
+bench3 = bench.set_index("benchmark").loc["Nifty 50", "ret_3M"]
+results = SC.all_screens(x, params, bench6m=bench6, bench3m=bench3)
 
 st.markdown("  ·  ".join(f"**{SHORT[k]}** {period}: {v:+.1f}%" for k, v in b.items()))
 

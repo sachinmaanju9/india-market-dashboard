@@ -13,6 +13,7 @@ DEFAULTS = {
     "mom_max_from_high": 25.0,
     # T4 volatility & breakout
     "bb_pctile_max": 20.0, "setup_within_pct": 5.0, "breakout_vol_x": 1.5,
+    "setup_max_from_52w": 15.0, "setup_beat_nifty_3m": True,   # added after the Dec-2026 back-test
     # T5 + F4 mean reversion
     "mr_dd_min": 15.0, "mr_dd_max": 35.0, "mr_rsi_max": 35.0, "mr_below_50dma": 8.0, "mr_near_200dma": 10.0,
     "mr_roce_min": 15.0, "mr_de_max": 0.5,
@@ -75,13 +76,18 @@ def momentum(m, p, bench6m):
     return r
 
 
-def breakout(m, p):
+def breakout(m, p, bench3m=None):
     base = _common(m, p, 252)
     setup = (base & (m["bb_width_pctile_1y"] <= p["bb_pctile_max"])
-             & (m["close"] >= (1 - p["setup_within_pct"] / 100) * m["high_50d_close"]) & (m["close"] > m["sma200"]))
+             & (m["close"] >= (1 - p["setup_within_pct"] / 100) * m["high_50d_close"]) & (m["close"] > m["sma200"])
+             & (m["pct_from_52w_high"] >= -p["setup_max_from_52w"]))
+    if p["setup_beat_nifty_3m"] and bench3m is not None:
+        setup &= m["ret_3M"] > bench3m
     s = m[setup].copy()
     s["list"] = "Setting up"
-    s["score"] = pct_rank(-s["bb_width_pctile_1y"].fillna(100))
+    # score: half tightness of the squeeze, half size of the run into the base (bigger runs did better)
+    run = s["prior_run_pct"] if "prior_run_pct" in s else pd.Series(np.nan, index=s.index)
+    s["score"] = (pct_rank(-s["bb_width_pctile_1y"].fillna(100)) + pct_rank(run.fillna(run.median()))) / 2
     broke = base & m["breakout_date"].notna() & (m["breakout_vol_x"] >= p["breakout_vol_x"])
     b = m[broke].copy()
     b["list"] = "Broke out"
@@ -187,9 +193,9 @@ def promoter_ownership(m, p):
     return r
 
 
-def all_screens(m, p=None, bench6m=0.0):
+def all_screens(m, p=None, bench6m=0.0, bench3m=None):
     p = {**DEFAULTS, **(p or {})}
-    setup, broke = breakout(m, p)
+    setup, broke = breakout(m, p, bench3m)
     return {
         "Momentum": momentum(m, p, bench6m),
         "Breakout – setting up": setup, "Breakout – broke out": broke,

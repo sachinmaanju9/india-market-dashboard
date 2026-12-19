@@ -84,7 +84,8 @@ def main():
     br.to_csv(OUT / "bench_returns.csv", index=False)
 
     bench6 = br.loc[br.benchmark == "Nifty 50", "ret_6M"].iloc[0]
-    res = SC.all_screens(m, bench6m=bench6)
+    bench3 = br.loc[br.benchmark == "Nifty 50", "ret_3M"].iloc[0]
+    res = SC.all_screens(m, bench6m=bench6, bench3m=bench3)
     summary = [("stocks", len(m)), ("as of", str(m["last_date"].max())[:10]),
                ("stocks with any red flag", int((m["red_flag_count"] > 0).sum()))]
     summary += [(f"screen: {k}", len(v)) for k, v in res.items()]

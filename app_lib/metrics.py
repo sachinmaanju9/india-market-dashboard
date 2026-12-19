@@ -45,6 +45,8 @@ def _tech_one(g):
     out["new_52w_high_today"] = bool(new_hi.iloc[-1])
     out["new_52w_high_5d"] = bool(new_hi.iloc[-5:].any())
     out["high_50d_close"] = c.iloc[-50:].max()
+    # run into the base: 3-month return ending 25 sessions ago (breakout-setup back-test, Dec-2026)
+    out["prior_run_pct"] = (c.iloc[-26] / c.iloc[-89] - 1) * 100 if n >= 89 else np.nan
     for k, d in TD.items():
         out[f"ret_{k}"] = (c.iloc[-1] / c.iloc[-1 - d] - 1) * 100 if n > d else np.nan
     out["ret_12_1M"] = (c.iloc[-22] / c.iloc[-253] - 1) * 100 if n > 252 else np.nan
