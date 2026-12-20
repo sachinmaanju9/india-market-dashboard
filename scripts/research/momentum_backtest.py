@@ -35,6 +35,9 @@ TAX_SWITCH = pd.Timestamp("2024-07-23")
 # ================================================================== data
 def load():
     pu = pd.read_csv(RES / "pit_universe.csv", parse_dates=["month_end"])
+    # ordinary shares only: INE... ISINs. Drops ETFs (INF..., incl. liquid/gold/silver ETFs) and
+    # partly-paid / DVR lines (IN9...), which NSE lists alongside shares.
+    pu = pu[pu["isin"].str.startswith("INE")]
     isins = set(pu["isin"])
     link = _links()
     want = isins | {o for o, n in link.items() if n in isins}
