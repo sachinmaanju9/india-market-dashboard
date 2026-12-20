@@ -35,15 +35,15 @@ print("worst:"); print(h.nsmallest(6, "ret")[["rebalance", "symbol", "ret"]].rou
 # corporate actions touching held stock-months
 acts = pd.concat([pd.read_csv("/home/claude/india-market-dashboard/data/prices/corporate_actions.csv", parse_dates=["ex_date"]),
                   pd.read_csv("/home/claude/india-market-dashboard/data/research/extra_actions.csv", parse_dates=["ex_date"])])
-acts = acts[acts.status.isin(["applied", "manual_apply"])]
+acts = acts[acts["status"].isin(["applied", "manual_apply"])]
 hit = []
 for k in range(len(pk) - 1):
     d0, d1 = pk.loc[k, "rebalance"], pk.loc[k + 1, "rebalance"]
     for i in pk.loc[k, "holdings"].split(","):
-        a = acts[(acts.isin == i) & (acts.ex_date > d0) & (acts.ex_date <= d1)]
+        a = acts[(acts["isin"] == i) & (acts["ex_date"] > d0) & (acts["ex_date"] <= d1)]
         for _, e in a.iterrows():
             hit.append({"symbol": sym.get(i), "ex_date": e.ex_date.date(), "factor": e.factor, "source": e.get("source"),
-                        "month_ret": h[(h.rebalance == d0) & (h.isin == i)].ret.iloc[0]})
+                        "month_ret": h[(h["rebalance"] == d0) & (h["isin"] == i)]["ret"].iloc[0]})
 print("adjustments inside holding months:", len(hit)); print(pd.DataFrame(hit).round(1).to_string())
 # contribution: drop the top 10 stock-months and recompute avg monthly pick return
 top = h.nlargest(10, "ret").index
