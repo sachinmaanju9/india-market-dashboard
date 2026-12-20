@@ -4,6 +4,8 @@ Exit rules (checked between rebalances; sale at the next trading day's open):
   trail  : close falls `p` (e.g. 0.20) below the highest close since purchase      - checked daily
   target : close >= (1 + p) x average cost                                          - checked daily
   ma     : month-end close below its p-day moving average (50/100/200)              - checked month-end
+  ma_daily: any close below its p-day moving average                                - checked daily
+  (for both MA rules a replacement must itself be above its p-day average at the previous close)
   screen : no longer passes the momentum screen at month-end                        - checked month-end
   rank   : month-end rank on the screen worse than p (or not on it)                 - checked month-end
   score  : month-end score below p (or not on the screen)                           - checked month-end
@@ -50,7 +52,7 @@ def simulate_x(cfg, f, W, cache, dates, IC):
         pos = dates.get_loc(t)
         if pos + cfg.lag < len(dates):
             reb[dates[pos + cfg.lag]] = (t, k % cfg.every == 0)
-    sma = C.rolling(int(cfg.p)).mean() if cfg.exit == "ma" else None
+    sma = C.rolling(int(cfg.p)).mean() if cfg.exit in ("ma", "ma_daily") else None
     if cfg.exit == "mkt":
         idx = IC[cfg.p]
         idx200 = idx.rolling(200).mean()
@@ -141,6 +143,9 @@ def simulate_x(cfg, f, W, cache, dates, IC):
             if cfg.replace and last_list is not None and not mkt_off and not (d in reb and reb[d][1]):
                 pv = pv_at(d)
                 cand = buyable(last_list, d, set(lots) | sold_since_reb)
+                if sma is not None:
+                    prev = dates[dates.get_loc(d) - 1]
+                    cand = [i for i in cand if not np.isnan(sma.at[prev, i]) and C.at[prev, i] >= sma.at[prev, i]]
                 for i in cand[:max(0, cfg.n - len(lots))]:
                     buy(i, pv / cfg.n, d)
             pending = {}
@@ -188,6 +193,8 @@ def simulate_x(cfg, f, W, cache, dates, IC):
             peak[i] = max(peak.get(i, c), c)
             if cfg.exit == "trail" and c <= (1 - cfg.p) * peak[i]:
                 pending[i] = f"trailing stop {int(cfg.p * 100)}%"
+            elif cfg.exit == "ma_daily" and not np.isnan(sma.at[d, i]) and c < sma.at[d, i]:
+                pending[i] = f"closed below {cfg.p}-day avg"
             elif cfg.exit == "target":
                 q = sum(l[0] for l in Ls)
                 avg = sum(l[0] * l[1] for l in Ls) / q
