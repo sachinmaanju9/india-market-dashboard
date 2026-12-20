@@ -25,7 +25,7 @@ def _tech_one(g):
     c, h, l, v = g["close"], g["high"], g["low"], g["volume"]
     n = len(g)
     out = {"last_date": g["date"].iloc[-1], "close": c.iloc[-1], "history_days": n}
-    for k in (20, 50, 200):
+    for k in (20, 50, 100, 200):
         out[f"sma{k}"] = c.rolling(k).mean().iloc[-1] if n >= k else np.nan
     s200 = c.rolling(200).mean()
     out["sma200_1m_ago"] = s200.iloc[-22] if n >= 222 else np.nan

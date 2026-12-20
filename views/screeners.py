@@ -1,6 +1,7 @@
 """Screeners page (Step 9). Reads data/screens/metrics_latest.parquet produced by scripts/step9_screens.py."""
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -34,7 +35,8 @@ st.caption(f"Prices up to **{asof:%d %b %Y}** · results from yfinance (latest q
 # ------------------------------------------------------------------ screen-specific columns & controls
 PCT = "%.1f"
 COLS = {
-    "Momentum": [("momentum_score", "Score", None), ("ret_6M", "6M %", PCT), ("ret_12M", "12M %", PCT),
+    "Momentum": [("momentum_score", "Score", None), ("below_100d", "100-day check", None),
+                 ("pct_vs_sma100", "vs 100-day avg %", PCT), ("ret_6M", "6M %", PCT), ("ret_12M", "12M %", PCT),
                  ("vol_ann", "Volatility %", PCT), ("pct_from_52w_high", "From 52W high %", PCT),
                  ("new_52w_high_5d", "New 52W high (5d)", None)],
     "Breakout – setting up": [("bb_width_pctile_1y", "Band width pctile (1y)", "%.0f"),
@@ -203,6 +205,17 @@ else:
     st.caption(HELP[choice])
     r = results[choice]
     st.markdown(f"**{len(r)} stocks pass**")
+    if choice == "Momentum" and len(r) and "sma100" in r:
+        r = r.copy()
+        r["pct_vs_sma100"] = (r["close"] / r["sma100"] - 1) * 100
+        r["below_100d"] = np.where(r["close"] < r["sma100"], "⚠️ Below", "OK")
+        nb = int((r["close"] < r["sma100"]).sum())
+        st.markdown(f"⚠️ **{nb} of them closed below their 100-day average** (exit flag)." if nb else
+                    "All of them are above their 100-day average.")
+        st.caption("Exit rule from the Dec-2026 back-test: act on the **month-end** close only — if a holding is "
+                   "below its 100-day average on the last trading day of the month, sell it the next morning "
+                   "(replace it with the next-ranked stock that is above its own 100-day average, or hold cash). "
+                   "Selling on any daily close below the average tested worse (brief dips usually recover).")
     if len(r):
         show_table(r, COLS[choice])
     else:
