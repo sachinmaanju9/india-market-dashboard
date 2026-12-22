@@ -1876,4 +1876,4 @@ date,status,stocks,deliv_matched,indices,note,loaded_at
 2026-12-19,no_session,0,0,0,,2026-12-20T09:00:09
 2026-12-20,no_session,0,0,0,,2026-12-21T14:55:17
 2026-12-21,ok,3043,2839,164,,2026-12-21T14:55:18
-2026-12-22,ok_index_short,3035,2839,146,only 146 indices (last day 164) - will retry; ,2026-12-22T14:53:43
+2026-12-22,ok_index_short,3035,2839,146,only 146 indices (last day 164) - will retry; ,2026-12-22T17:47:12
