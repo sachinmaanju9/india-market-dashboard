@@ -59,3 +59,4 @@ run_at,mode,new_days,last_price_date,seconds,failed,warnings,steps
 2026-12-23T17:48:10,daily,1,2026-12-23,137,,,step4_backfill.py --start 2026-12-02 --max-minutes 60=0(116s) | step9_screens.py=0(21s)
 2026-12-24T19:55:53,daily,2,2026-12-24,169,,,step4_backfill.py --start 2026-12-03 --max-minutes 60=0(123s) | step9_screens.py=0(46s)
 2026-12-24T21:57:49,daily,0,2026-12-24,4,,,step4_backfill.py --start 2026-12-03 --max-minutes 60=0(4s)
+2026-12-25T19:45:09,daily,0,2026-12-24,5,,,step4_backfill.py --start 2026-12-04 --max-minutes 60=0(5s)
