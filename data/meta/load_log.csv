@@ -1887,4 +1887,5 @@ date,status,stocks,deliv_matched,indices,note,loaded_at
 2026-12-30,ok,3044,2852,169,,2026-12-30T23:51:50
 2026-12-31,ok,3050,2858,169,,2026-12-31T20:53:35
 2027-01-01,ok,3044,2851,169,,2027-01-01T21:17:06
-2027-01-02,pending,0,0,0,,2027-01-01T21:17:09
+2027-01-02,partial,0,0,0,"idx: Error tokenizing data. C error: Expected 1 fields in line 9, saw 2
+",2027-01-01T22:40:32
